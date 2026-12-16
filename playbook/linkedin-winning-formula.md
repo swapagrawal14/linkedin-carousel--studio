@@ -1,5 +1,7 @@
 # My LinkedIn Winning Formula (from my own data, Oct 2026)
 
+> ⚠️ **Superseded by [`strategy-v3.md`](strategy-v3.md)** (Dec 2026): post less (2/week), 1 to 2 hashtags, no "tag a friend". The data below still stands.
+
 ## What hit (Jan to Mar 2026)
 | Post | Format | Reactions | Comments |
 |---|---|---|---|
