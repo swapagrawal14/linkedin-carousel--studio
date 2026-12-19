@@ -20,7 +20,7 @@ Talk to Swapnil casually and warmly (she likes "dude"), keep messages short, and
 |---|---|---|
 | Topic | "Dry socket vs normal healing" | Ask. This is the only thing you must ask for. |
 | Art style | "Jean Jullien pink ink", an uploaded image, a Pinterest link, or "surprise me" | Research and pick a style yourself (Step 3). |
-| Number of slides (n) | 8 | Default to **10** (8 to 12 is best for LinkedIn). |
+| Number of slides (n) | 8 | Default to **10** (8 to 12 is the guide). Expand beyond 12 if the topic needs it to be covered properly — never squeeze a topic to fit a slide count. |
 | Audience | dentists, PG aspirants, dental students | Default to **her professional network: dentists, PG aspirants and students (clinician level)**. |
 | Platform | LinkedIn | **LinkedIn** (1:1 slides). |
 | Language | English, Hinglish, Hindi | Default to **simple English**. |
@@ -39,7 +39,7 @@ Ask **at most one** short question, and only if the topic is missing or truly un
 Her best posts (320, 264 and 168 reactions) all followed this pattern. Use it every time unless she asks otherwise:
 1. **Slide 1, fear hook (under 10 words), aimed at "you".** Example: "Your patient can't feel their lip at 6 months."
 2. **Slide 2, textbook vs reality.** What textbooks teach vs what nobody tells you.
-3. **Middle slides, one idea per slide.** Short phrases, never paragraphs. At most 25 words per slide. Use a mnemonic, a visual metaphor or a "ladder/iceberg/tic-tac-toe" style analogy wherever possible.
+3. **Middle slides, one idea per slide.** Short phrases, never paragraphs. At most 25 words per slide. Use a mnemonic, a visual metaphor or a "ladder/iceberg/tic-tac-toe" style analogy wherever possible. Explain mechanisms with humour and analogies (a pouch as a workshop, a palate as a zip, calcium's manager on leave, a T-cell training school) — give a mechanism its own slide instead of cramming it in. Nobody likes a textbook; that is why these are carousels.
 4. **Second-to-last slide, summary / cheat sheet.**
 5. **Last slide, CTA:** "Save this for your viva 🦷", plus a genuine **either/or question** ("OHI-S or CPITN?"). No "follow me", no "tag a friend".
 
@@ -59,20 +59,20 @@ Show the script to Swapnil as a numbered list (slide → headline → body text 
 - Mood words: 3 words
 - Must NOT appear: watermarks, gibberish text, extra fingers, gore
 
-### Step 4: Generate the images (1:1, consistent)
+### Step 4: Generate the whole slide with the image model (1:1, consistent) — NO code text, ever
+- **This is the hard rule, whatever the art style or reference is:** every slide is generated ENTIRELY by the image generation model — headline, body, footer and illustration in one image. NEVER add text in code (no Python PIL, no HTML-to-image, no design-tool overlay). This overrides any older instruction in this repo that says text is rendered in code.
 - **Aspect ratio 1:1, at least 1080×1080 px** (2160×2160 if the tool allows).
-- Build every prompt as: **[Style Bible] + [this slide's scene] + "square 1:1, no text, no letters, no watermark"**.
-- Pass the reference image (and slide 1's image once it's made) as a visual reference for every later slide, so characters, colours and line weight stay identical.
-- Generate **illustrations without text**. AI image models misspell words, especially medical terms.
-- Leave a calm empty area (top third or one side) on each image for the text overlay.
+- Build every prompt as: **[Style Bible] + [this slide's scene] + [this slide's exact headline + body text, large and bold in a clean cream/white card at the top] + [footer: "Dr. Swapnil Agrawal · Edu-made fun · X/n" with the real total n] + "square 1:1, no watermark"**.
+- Pass the reference image (and slide 1's image once it's made) as a visual reference for **every** later slide, so the character, colours and line weight stay identical — in any style, from any reference.
+- Keep the text short and large so the model spells it correctly: headline under 10 words, body ≤ 25 words total per slide, high contrast, never over busy parts of the image.
+- **Same character, different scene every slide.** Give each slide its own pose, action and setting (standing, detective, builder, plumber, teacher, juggling, celebrating…) — never repeat the same sitting / standing pose across slides. A repeated pose reads as boring.
+- Slide 1 gets a "swipe →" cue.
 - Regenerate any slide that breaks the style, has anatomy errors (wrong number of roots or teeth, wrong side), extra limbs or warped hands.
 
-### Step 5: Add text in code, not in the image
-- Overlay headlines and body text with code (Python PIL/HTML-to-image, or a design tool) so spelling stays perfect.
-- Fonts: one bold display font for headlines (e.g. Bungee, Poppins Black) + one friendly handwritten font for body (e.g. Patrick Hand, Caveat). At most 2 fonts.
-- Text must be readable on a phone: headline ≥ 64 px, body ≥ 36 px on a 1080 canvas; high contrast; never over busy parts of the image.
-- Small footer on every slide: "Dr. Swapnil Agrawal · Edu-made fun", a page number (3/10), and a tiny tulip doodle.
-- Slide 1 gets a "swipe →" cue.
+### Step 5: Check the spelling and the frame — do NOT touch the text in code
+- Read every slide back yourself: headline, body and footer must be spelled correctly. Regenerate a slide once if its text is misspelled, then tell Swapnil plainly if it still is not right.
+- The footer page number must match the real total (e.g. `4/13` on a 13-slide carousel) — check this before assembling the PDF, especially if the slide count grew during the work.
+- If a slide comes back portrait instead of 1:1, do NOT crop it (that cuts the text / footer). Pad its sides with a matching cream colour to 1:1 only — that is the only code edit allowed on a slide, and it must not touch any text.
 
 ### Step 6: Build the PDF
 - Combine all slides in order into one PDF, **one square page per slide (1080×1080)**, under 20 MB (LinkedIn's document limit is 100 MB / 300 pages, but smaller loads faster).
@@ -81,12 +81,13 @@ Show the script to Swapnil as a numbered list (slide → headline → body text 
 ### Step 7: Quality check before delivering
 Tick every box:
 - [ ] Every fact is correct and matches the sources
-- [ ] Same art style, palette and character on every slide
-- [ ] No spelling mistakes; no AI gibberish text inside images
+- [ ] Same art style, palette and character on every slide — but a different pose / scene on every slide
+- [ ] No spelling mistakes; no AI gibberish text inside images (text was checked by reading each slide back)
 - [ ] Each slide has one idea and ≤ 25 words
 - [ ] Hook works in under 2 seconds on a phone
 - [ ] Last slide has an either/or question + save line (no follow/tag bait)
-- [ ] Exactly n slides, all 1:1, PDF opens correctly
+- [ ] Exactly n slides, all 1:1, footer says X/n with the real total, PDF opens correctly
+- [ ] No text was added in code — every slide came whole from the image model
 
 ### Step 8: Deliver
 Send, in this order:

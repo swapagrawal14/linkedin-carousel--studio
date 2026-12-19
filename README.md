@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-3.0-d6336c?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-3.1-d6336c?style=flat-square">
   <img alt="formats" src="https://img.shields.io/badge/formats-4-4a1428?style=flat-square">
   <img alt="cadence" src="https://img.shields.io/badge/cadence-2%20posts%2Fweek-ff9fb8?style=flat-square">
   <img alt="hashtags" src="https://img.shields.io/badge/hashtags-1%E2%80%932-ffd1dc?style=flat-square&labelColor=4a1428">
@@ -22,7 +22,7 @@
 
 | | Format | What it is | Guide |
 |---|---|---|---|
-| 🎠 | **Carousel** | 8 to 12 illustrated 1:1 slides as a PDF. My best performer (up to 320 reactions). | [`formats/carousel.md`](formats/carousel.md) |
+| 🎠 | **Carousel** | 8 to 12 illustrated 1:1 slides as a PDF (more if the topic needs it). Made **entirely by the image model** — text included, never added in code. My best performer (up to 320 reactions). | [`formats/carousel.md`](formats/carousel.md) |
 | 🐦 | **Tweet card** | One sharp line in a clean tweet-style frame with my face. Reads in 3 seconds. | [`formats/tweet-card.md`](formats/tweet-card.md) |
 | 🎬 | **Explainer** | 45 to 90 s vertical animation, one clinical idea. | [`formats/explainer.md`](formats/explainer.md) |
 | 📸 | **Personal post** | A real photo + a short story. The human behind the content. | [`formats/personal-post.md`](formats/personal-post.md) |
@@ -104,6 +104,7 @@ linkedin-carousel--studio/
 ---
 
 ## 🗂 Versions
+- **v3.1** (Dec 2026): carousels are made **entirely by the image generation model** — headline, body, footer and illustration in one image, in any art style or reference, never text added in code. Same character, a different pose/scene every slide; expand beyond 12 slides if the topic needs it; humour and analogies, not textbook tone. (Proven on the DiGeorge syndrome carousel: 13 slides.)
 - **v3.0** (Dec 2026): four formats, agent-ready `AGENTS.md`, strategy v3 (post less, hook harder, 1 to 2 hashtags), tweet-card generator, caption-writer prompt
 - **v2.0** (Oct 2026): winning formula + Carousel Studio prompt
 
