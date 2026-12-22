@@ -5,6 +5,7 @@ Examples
   python3 tools/tweet_card.py "Most cavities don't hurt until they're deep." -o out/card.png
   python3 tools/tweet_card.py --file cards.txt --outdir out/          # one card per block, blank-line-separated blocks split by '---'
   python3 tools/tweet_card.py "..." --dark --square                   # dark theme, 1080x1080
+  python3 tools/tweet_card.py "..." --black                          # true black theme, 1080x1350
 
 Text tips: a short punchy first line, a blank line, then 1-3 short sentences.
 Use "\\n" inside a quoted argument for line breaks.
@@ -25,6 +26,9 @@ DEFAULTS = dict(
 THEMES = {
     "light": dict(bg=(255, 255, 255), fg=(15, 20, 25), sub=(83, 100, 113)),
     "dark": dict(bg=(21, 32, 43), fg=(231, 233, 234), sub=(139, 152, 165)),
+    # True black: when she says "dark mode", she means pure black #000000,
+    # not the dark-navy above. Use --black for that.
+    "black": dict(bg=(0, 0, 0), fg=(231, 233, 234), sub=(139, 152, 165)),
 }
 
 
@@ -116,9 +120,10 @@ def main():
     ap.add_argument("--subtitle", default=DEFAULTS["subtitle"])
     ap.add_argument("--avatar", default=DEFAULTS["avatar"])
     ap.add_argument("--dark", action="store_true")
+    ap.add_argument("--black", action="store_true", help="true black theme (#000000), not dark navy")
     ap.add_argument("--square", action="store_true", help="1080x1080 instead of 1080x1350")
     a = ap.parse_args()
-    theme = "dark" if a.dark else "light"
+    theme = "black" if a.black else ("dark" if a.dark else "light")
     kw = dict(name=a.name, subtitle=a.subtitle, avatar=a.avatar, theme=theme, square=a.square)
     if a.file:
         blocks = [b.strip() for b in open(a.file, encoding="utf-8").read().split("\n---\n") if b.strip()]
